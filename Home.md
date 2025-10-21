@@ -27,6 +27,7 @@ Welcome to the Native Launcher documentation! This wiki provides comprehensive g
 ### Development
 
 - **[Plugin Development](Plugin-Development)** - Creating custom plugins
+- **[Dynamic Plugins](Dynamic-Plugins)** - Loading external plugins at runtime
 - **[Architecture](Architecture)** - Technical design and internals
 - **[Contributing](Contributing)** - How to contribute to Native Launcher
 - **[API Reference](API-Reference)** - Plugin trait and API documentation
@@ -49,7 +50,7 @@ Native Launcher is a modern, fast, and beautifully designed application launcher
 
 - ⚡ **Lightning Fast**: Sub-100ms startup, <10ms search latency
 - 🎨 **Modern Design**: Clean UI with coral accents on charcoal background
-- 🔌 **Plugin System**: Extensible with keyboard event handling
+- 🔌 **Plugin System**: Extensible with keyboard event handling + dynamic plugin loading
 - 🌊 **Wayland Native**: Built on gtk4-layer-shell
 
 ## 📖 Documentation Status

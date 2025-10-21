@@ -68,6 +68,7 @@ Translation support is planned for Phase 3. Check the roadmap in [plans.md](../p
 ### Prerequisites
 
 1. **Rust toolchain** (1.70+):
+
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
@@ -75,16 +76,19 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 2. **GTK4 development libraries**:
 
 **Arch/Manjaro:**
+
 ```bash
 sudo pacman -S gtk4 gtk4-layer-shell
 ```
 
 **Fedora:**
+
 ```bash
 sudo dnf install gtk4-devel gtk4-layer-shell-devel
 ```
 
 **Ubuntu/Debian:**
+
 ```bash
 sudo apt install libgtk-4-dev libgtk4-layer-shell-dev
 ```
@@ -111,6 +115,7 @@ cargo build --release
 **Recommended IDE**: VS Code with Rust Analyzer extension
 
 **Useful commands**:
+
 ```bash
 # Run tests
 cargo test
@@ -152,16 +157,19 @@ RUST_LOG=debug cargo test
 ### Testing Changes Manually
 
 1. **Build release binary**:
+
 ```bash
 cargo build --release
 ```
 
 2. **Test on your compositor**:
+
 ```bash
 ./target/release/native-launcher
 ```
 
 3. **Test with different apps**:
+
 - Apps with actions (Firefox, Chrome, VS Code)
 - Terminal apps (htop, vim)
 - Apps with special exec formats
@@ -169,16 +177,19 @@ cargo build --release
 ### Performance Testing
 
 **Startup time**:
+
 ```bash
 time ./target/release/native-launcher
 ```
 
 **Search benchmarks**:
+
 ```bash
 cargo bench
 ```
 
 **Memory usage**:
+
 ```bash
 /usr/bin/time -v ./target/release/native-launcher
 ```
@@ -248,6 +259,7 @@ button.connect_clicked(move |_| {
 - ✅ Cache aggressively, compute lazily, render on-demand
 
 **Performance targets** (hard limits):
+
 - Startup: <100ms cold start (target: <50ms)
 - Search: <10ms for 500 apps (target: <5ms)
 - Memory: <30MB idle (target: <20MB)
@@ -256,6 +268,7 @@ button.connect_clicked(move |_| {
 ### Code Formatting
 
 **Run before committing**:
+
 ```bash
 cargo fmt
 cargo clippy
@@ -274,6 +287,7 @@ git checkout -b fix/bug-description
 ```
 
 Branch naming:
+
 - `feature/` - New features
 - `fix/` - Bug fixes
 - `refactor/` - Code refactoring
@@ -320,6 +334,7 @@ Closes #42"
 ```
 
 **Commit message format**:
+
 - `feat:` - New feature
 - `fix:` - Bug fix
 - `refactor:` - Code refactoring
@@ -380,6 +395,7 @@ When making changes:
 ### Documentation Style
 
 **Code comments**:
+
 ```rust
 /// Searches for applications matching the query.
 ///
@@ -395,6 +411,7 @@ pub fn search(&self, query: &str, limit: usize) -> Vec<&DesktopEntry> {
 ```
 
 **Wiki pages**:
+
 - Use clear headings and table of contents
 - Include code examples with explanations
 - Add screenshots for UI features

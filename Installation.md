@@ -22,31 +22,48 @@ Native Launcher requires the following to run:
   - GNOME (Mutter)
 - **GTK4** (>= 4.8)
 - **gtk4-layer-shell**
+- **wl-clipboard** (for clipboard functionality in advanced calculator)
 
 ### Build Dependencies
 
 #### Arch Linux
 
 ```bash
+# Build dependencies
 sudo pacman -S rust gtk4 gtk4-layer-shell pkg-config git
+
+# Runtime dependencies (optional, for full functionality)
+sudo pacman -S wl-clipboard
 ```
 
 #### Ubuntu/Debian
 
 ```bash
+# Build dependencies
 sudo apt install cargo libgtk-4-dev libgtk4-layer-shell-dev pkg-config git build-essential
+
+# Runtime dependencies (optional, for full functionality)
+sudo apt install wl-clipboard
 ```
 
 #### Fedora
 
 ```bash
+# Build dependencies
 sudo dnf install rust cargo gtk4-devel gtk4-layer-shell-devel pkg-config git
+
+# Runtime dependencies (optional, for full functionality)
+sudo dnf install wl-clipboard
 ```
 
 #### openSUSE
 
 ```bash
+# Build dependencies
 sudo zypper install rust cargo gtk4-devel gtk4-layer-shell-devel pkg-config git
+
+# Runtime dependencies (optional, for full functionality)
+sudo zypper install wl-clipboard
 ```
 
 ## Build from Source

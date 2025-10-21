@@ -20,6 +20,7 @@ Welcome to the Native Launcher documentation! This wiki provides comprehensive g
 ### Features
 
 - **[Plugin System](Plugin-System)** - Overview of built-in plugins
+- **[Advanced Calculator](Advanced-Calculator)** - Time calculations, unit conversions, currency exchange with clipboard
 - **[Web Search](Web-Search)** - Using web search functionality
 - **[Desktop Actions](Desktop-Actions)** - Inline application actions
 - **[Workspace Detection](Workspace-Detection)** - Finding code editor workspaces
@@ -51,6 +52,7 @@ Native Launcher is a modern, fast, and beautifully designed application launcher
 
 - ⚡ **Lightning Fast**: Sub-100ms startup, <10ms search latency
 - 🎨 **Modern Design**: Clean UI with coral accents on charcoal background
+- 🧮 **Advanced Calculator**: Time calculations, unit/currency conversions with clipboard copy
 - 🔌 **Plugin System**: Extensible with keyboard event handling + dynamic plugin loading
 - 🌊 **Wayland Native**: Built on gtk4-layer-shell
 

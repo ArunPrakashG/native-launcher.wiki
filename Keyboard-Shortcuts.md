@@ -66,15 +66,18 @@ Different plugins respond to specific keyboard combinations and command prefixes
 
 Use `@` commands to search specific plugins directly:
 
-| Prefix                      | Plugin       | Description                         | Example                    |
-| --------------------------- | ------------ | ----------------------------------- | -------------------------- |
-| `@app <query>`              | Applications | Search applications only            | `@app firefox`             |
-| `@cal <expression>`         | Calculator   | Calculate mathematical expressions  | `@cal 2+2*5`               |
-| `@code`, `@zed`, `@editor`  | Editors      | Search editor workspaces            | `@code my-project`         |
-| `@files`                    | Files        | Search recent files and directories | `@files document`          |
-| `@shell <cmd>` or `$ <cmd>` | Shell        | Execute shell commands              | `@shell ls -la` or `$ pwd` |
-| `@ssh <host>`               | SSH          | Connect to SSH hosts                | `@ssh server`              |
-| `@web <query>`              | Web Search   | Search the web                      | `@web rust tutorial`       |
+| Prefix                      | Plugin             | Description                         | Example                    |
+| --------------------------- | ------------------ | ----------------------------------- | -------------------------- |
+| `@app <query>`              | Applications       | Search applications only            | `@app firefox`             |
+| `@cal <expression>`         | Calculator (Basic) | Calculate mathematical expressions  | `@cal 2+2*5`               |
+| `@convert <query>`          | Calculator (Adv)   | Unit conversions                    | `@convert 5 km to miles`   |
+| `@time <query>`             | Calculator (Adv)   | Time calculations                   | `@time 1 hour ago`         |
+| `@currency <query>`         | Calculator (Adv)   | Currency conversions                | `@currency 100 USD to EUR` |
+| `@code`, `@zed`, `@editor`  | Editors            | Search editor workspaces            | `@code my-project`         |
+| `@files`                    | Files              | Search recent files and directories | `@files document`          |
+| `@shell <cmd>` or `$ <cmd>` | Shell              | Execute shell commands              | `@shell ls -la` or `$ pwd` |
+| `@ssh <host>`               | SSH                | Connect to SSH hosts                | `@ssh server`              |
+| `@web <query>`              | Web Search         | Search the web                      | `@web rust tutorial`       |
 
 **Without prefixes**: When you search without a prefix, all plugins participate and results are sorted by relevance and priority.
 
@@ -104,6 +107,8 @@ firefox                  → Ctrl+Enter → Google search for "firefox"
 
 ### Calculator Plugin
 
+#### Basic Calculator
+
 | Prefix          | Action      | Example                                   |
 | --------------- | ----------- | ----------------------------------------- |
 | `@cal <expr>`   | Calculate   | `@cal 2+2`, `@cal sqrt(16)`, `@cal 5*9`   |
@@ -111,6 +116,33 @@ firefox                  → Ctrl+Enter → Google search for "firefox"
 | `Enter`         | Copy result | Result copied to clipboard                |
 
 **Note**: Calculator automatically detects math expressions, so the `@cal` prefix is optional.
+
+#### Advanced Calculator
+
+| Prefix              | Action              | Example                            |
+| ------------------- | ------------------- | ---------------------------------- |
+| `@time <query>`     | Time calculation    | `@time 1 hour ago`, `in 5 hours`   |
+| `@convert <query>`  | Unit conversion     | `@convert 5 km to miles`           |
+| `@currency <query>` | Currency conversion | `@currency 100 USD to EUR`         |
+| Type natural query  | Smart detection     | `1 hour ago`, `5 km to miles`      |
+| `Enter`             | Copy to clipboard   | Copies result + shows notification |
+
+**Time Calculations:**
+
+- Past: `1 hour ago`, `5 days ago`, `350 days ago`
+- Future: `in 2 hours`, `5 weeks from now`
+- Timezone: `now in UTC`
+
+**Unit Conversions:**
+
+- Time: `150 days to years`, `500 minutes to hours`
+- Distance: `5 km to miles`, `100 feet to meters`
+- Weight: `100 pounds to kg`, `500 grams to ounces`
+- Temperature: `32 fahrenheit to celsius`
+
+**Currency:** `100 USD to EUR`, `50 GBP to JPY` (10+ currencies supported)
+
+See [Advanced Calculator](Advanced-Calculator) for complete guide.
 
 ### Shell Plugin
 

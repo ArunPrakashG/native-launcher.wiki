@@ -66,15 +66,15 @@ Different plugins respond to specific keyboard combinations and command prefixes
 
 Use `@` commands to search specific plugins directly:
 
-| Prefix                    | Plugin         | Description                           | Example                    |
-| ------------------------- | -------------- | ------------------------------------- | -------------------------- |
-| `@app <query>`            | Applications   | Search applications only              | `@app firefox`             |
-| `@cal <expression>`       | Calculator     | Calculate mathematical expressions    | `@cal 2+2*5`               |
-| `@code`, `@zed`, `@editor`| Editors        | Search editor workspaces              | `@code my-project`         |
-| `@files`                  | Files          | Search recent files and directories   | `@files document`          |
-| `@shell <cmd>` or `$ <cmd>`| Shell         | Execute shell commands                | `@shell ls -la` or `$ pwd` |
-| `@ssh <host>`             | SSH            | Connect to SSH hosts                  | `@ssh server`              |
-| `@web <query>`            | Web Search     | Search the web                        | `@web rust tutorial`       |
+| Prefix                      | Plugin       | Description                         | Example                    |
+| --------------------------- | ------------ | ----------------------------------- | -------------------------- |
+| `@app <query>`              | Applications | Search applications only            | `@app firefox`             |
+| `@cal <expression>`         | Calculator   | Calculate mathematical expressions  | `@cal 2+2*5`               |
+| `@code`, `@zed`, `@editor`  | Editors      | Search editor workspaces            | `@code my-project`         |
+| `@files`                    | Files        | Search recent files and directories | `@files document`          |
+| `@shell <cmd>` or `$ <cmd>` | Shell        | Execute shell commands              | `@shell ls -la` or `$ pwd` |
+| `@ssh <host>`               | SSH          | Connect to SSH hosts                | `@ssh server`              |
+| `@web <query>`              | Web Search   | Search the web                      | `@web rust tutorial`       |
 
 **Without prefixes**: When you search without a prefix, all plugins participate and results are sorted by relevance and priority.
 
@@ -104,50 +104,50 @@ firefox                  → Ctrl+Enter → Google search for "firefox"
 
 ### Calculator Plugin
 
-| Prefix           | Action      | Example                                    |
-| ---------------- | ----------- | ------------------------------------------ |
-| `@cal <expr>`    | Calculate   | `@cal 2+2`, `@cal sqrt(16)`, `@cal 5*9`   |
-| Type expression  | Calculate   | `2+2`, `sqrt(16)`, `5*9` (without prefix)  |
-| `Enter`          | Copy result | Result copied to clipboard                 |
+| Prefix          | Action      | Example                                   |
+| --------------- | ----------- | ----------------------------------------- |
+| `@cal <expr>`   | Calculate   | `@cal 2+2`, `@cal sqrt(16)`, `@cal 5*9`   |
+| Type expression | Calculate   | `2+2`, `sqrt(16)`, `5*9` (without prefix) |
+| `Enter`         | Copy result | Result copied to clipboard                |
 
 **Note**: Calculator automatically detects math expressions, so the `@cal` prefix is optional.
 
 ### Shell Plugin
 
-| Prefix             | Action          | Example                      |
-| ------------------ | --------------- | ---------------------------- |
-| `@shell <command>` | Execute command | `@shell ls -la`              |
-| `$ <command>`      | Execute command | `$ pwd`                      |
-| `Enter`            | Run in terminal | Opens command in terminal    |
+| Prefix             | Action          | Example                   |
+| ------------------ | --------------- | ------------------------- |
+| `@shell <command>` | Execute command | `@shell ls -la`           |
+| `$ <command>`      | Execute command | `$ pwd`                   |
+| `Enter`            | Run in terminal | Opens command in terminal |
 
 **Note**: Both `@shell` and `$` work the same way - use whichever you prefer!
 
 ### SSH Plugin
 
-| Prefix        | Action              | Example              |
-| ------------- | ------------------- | -------------------- |
-| `@ssh <host>` | Connect to host     | `@ssh server.com`    |
-| `@ssh`        | List all SSH hosts  | `@ssh` (no query)    |
-| `Enter`       | Connect in terminal | Opens SSH session    |
+| Prefix        | Action              | Example           |
+| ------------- | ------------------- | ----------------- |
+| `@ssh <host>` | Connect to host     | `@ssh server.com` |
+| `@ssh`        | List all SSH hosts  | `@ssh` (no query) |
+| `Enter`       | Connect in terminal | Opens SSH session |
 
 ### Editors Plugin
 
-| Prefix               | Action                   | Example                  |
-| -------------------- | ------------------------ | ------------------------ |
-| `@code <query>`      | Search VS Code workspaces| `@code launcher`         |
-| `@zed <query>`       | Search Zed workspaces    | `@zed my-project`        |
-| `@editor <query>`    | Search all workspaces    | `@editor website`        |
-| `Enter`              | Open in editor           | Opens workspace in editor|
+| Prefix            | Action                    | Example                   |
+| ----------------- | ------------------------- | ------------------------- |
+| `@code <query>`   | Search VS Code workspaces | `@code launcher`          |
+| `@zed <query>`    | Search Zed workspaces     | `@zed my-project`         |
+| `@editor <query>` | Search all workspaces     | `@editor website`         |
+| `Enter`           | Open in editor            | Opens workspace in editor |
 
 **Detected editors**: VS Code, VSCodium, Sublime Text, Zed
 
 ### File Browser Plugin
 
-| Prefix           | Action       | Example              |
-| ---------------- | ------------ | -------------------- |
-| `@files <query>` | Search files | `@files document.pdf`|
-| `/`              | Browse path  | `/home/user/Downloads`|
-| `~`              | Browse home  | `~/Documents`        |
+| Prefix           | Action       | Example                |
+| ---------------- | ------------ | ---------------------- |
+| `@files <query>` | Search files | `@files document.pdf`  |
+| `/`              | Browse path  | `/home/user/Downloads` |
+| `~`              | Browse home  | `~/Documents`          |
 
 ### Applications Plugin
 
@@ -209,6 +209,7 @@ $ git status && git log -1     # Multiple git commands
 | No prefix         | Global search (all plugins)              | `firefox`, `calculator`     |
 
 **Command Prefix Benefits**:
+
 - Faster results (only searches one plugin)
 - More focused results (no mixing of different types)
 - Better for automation and scripting
@@ -237,21 +238,25 @@ No need for exact matches!
 ### Plugin-Specific Workflows
 
 **Quick Calculator**:
+
 ```
 Super+Space → @cal 2+2*5 → Enter
 ```
 
 **Shell Command**:
+
 ```
 Super+Space → $ git status → Enter
 ```
 
 **SSH Connection**:
+
 ```
 Super+Space → @ssh myserver → Enter
 ```
 
 **Workspace Search**:
+
 ```
 Super+Space → @code launcher → ↓ → Enter
 ```

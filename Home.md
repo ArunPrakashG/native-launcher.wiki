@@ -28,6 +28,7 @@ Welcome to the Native Launcher documentation! This wiki provides comprehensive g
 
 - **[Plugin Development](Plugin-Development)** - Creating custom plugins
 - **[Dynamic Plugins](Dynamic-Plugins)** - Loading external plugins at runtime
+- **[Plugin Performance](Plugin-Performance)** - Monitoring and optimizing plugin load times
 - **[Architecture](Architecture)** - Technical design and internals
 - **[Contributing](Contributing)** - How to contribute to Native Launcher
 - **[API Reference](API-Reference)** - Plugin trait and API documentation

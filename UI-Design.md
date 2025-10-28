@@ -1,6 +1,6 @@
 # UI Design
 
-Native Launcher features a modern, polished UI with fully rounded elements, smooth animations, and a consistent design language inspired by Raycast and macOS Spotlight.
+Native Launcher features a modern, polished UI with fully rounded elements, smooth animations, and a consistent design language inspired by contemporary launchers like Raycast, Albert, and macOS Spotlight.
 
 ## Design Philosophy
 
@@ -499,7 +499,12 @@ custom_css = "~/.config/native-launcher/custom.css"
 
 **Inspiration drawn from**:
 
-- [Raycast](https://www.raycast.com/) - Modern launcher UX
+## References
+
+- [Raycast](https://www.raycast.com/) - Modern launcher design inspiration
+- [Albert](https://albertlauncher.github.io/) - Linux launcher UX patterns
+- [macOS Spotlight](https://support.apple.com/guide/mac-help/spotlight-mchlp1008/mac) - Search interface design
+- [Rofi](https://github.com/davatorium/rofi) - Wayland launcher reference
 - macOS Spotlight - Clean, minimal design
 - [Material Design](https://material.io/) - Animation easing curves
 - [SF Symbols](https://developer.apple.com/sf-symbols/) - Icon treatment

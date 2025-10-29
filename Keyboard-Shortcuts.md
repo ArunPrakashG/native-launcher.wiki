@@ -75,9 +75,12 @@ Use `@` commands to search specific plugins directly:
 | `@currency <query>`         | Calculator (Adv)   | Currency conversions                | `@currency 100 USD to EUR` |
 | `@code`, `@zed`, `@editor`  | Editors            | Search editor workspaces            | `@code my-project`         |
 | `@files`                    | Files              | Search recent files and directories | `@files document`          |
+| `@launcher`, `@updater`     | Launcher           | Self-update and maintenance         | `@launcher update`         |
 | `@shell <cmd>` or `$ <cmd>` | Shell              | Execute shell commands              | `@shell ls -la` or `$ pwd` |
 | `@ssh <host>`               | SSH                | Connect to SSH hosts                | `@ssh server`              |
+| `@theme <name>`             | Theme Switcher     | Switch application themes           | `@theme dracula`           |
 | `@web <query>`              | Web Search         | Search the web                      | `@web rust tutorial`       |
+| `@workspace <query>`        | Editors            | Search editor workspaces            | `@workspace my-app`        |
 
 **Without prefixes**: When you search without a prefix, all plugins participate and results are sorted by relevance and priority.
 
@@ -143,6 +146,55 @@ firefox                  → Ctrl+Enter → Google search for "firefox"
 **Currency:** `100 USD to EUR`, `50 GBP to JPY` (10+ currencies supported)
 
 See [Advanced Calculator](Advanced-Calculator) for complete guide.
+
+### Launcher Plugin
+
+The Launcher Plugin provides self-management commands for updating and maintaining Native Launcher itself.
+
+| Prefix                    | Action                 | Example               |
+| ------------------------- | ---------------------- | --------------------- |
+| `@launcher`               | Show all options       | `@launcher`           |
+| `@launcher update`        | Update Native Launcher | `@launcher update`    |
+| `@launcher restore`       | Restore from backup    | `@launcher restore`   |
+| `@launcher uninstall`     | Uninstall launcher     | `@launcher uninstall` |
+| `@updater` (alias)        | Same as @launcher      | `@updater update`     |
+| `@native-launcher`(alias) | Same as @launcher      | `@native-launcher`    |
+
+**Available Actions:**
+
+- **Update** - Runs the `install.sh` script from the repository to update/reinstall the launcher
+
+  - Opens in external terminal for interactive updates
+  - Preserves your configuration and themes
+  - Shows installation progress
+
+- **Restore** - Runs the `restore.sh` script to restore from previous backups
+
+  - Lists all available backups with timestamps
+  - Shows what's included in each backup
+  - Lets you select which backup to restore
+  - Restores binary, config, plugins, cache, and data
+
+- **Uninstall** - Runs the `uninstall.sh` script to remove Native Launcher
+  - Removes binary from `~/.local/bin`
+  - Removes system-wide symlink (if created)
+  - Asks for confirmation before removing config/data
+  - Can preserve backups for later reinstallation
+
+**Examples:**
+
+```bash
+# Quick update
+@launcher update → Enter → Terminal opens with install script
+
+# Restore from backup
+@launcher restore → Enter → Interactive backup selection
+
+# View all launcher commands
+@launcher → Shows: Update, Restore, Uninstall options
+```
+
+**Note**: All launcher commands require terminal access and will open in your default terminal emulator.
 
 ### Shell Plugin
 

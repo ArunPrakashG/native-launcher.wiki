@@ -461,6 +461,74 @@ ls ~/.local/share/applications/
 - **[Architecture](Architecture)** - Understand the internals
 - **[GitHub Discussions](https://github.com/ArunPrakashG/native-launcher/discussions)** - Join the community
 
+## Updating & Maintenance
+
+Native Launcher includes built-in commands for updating and maintaining itself.
+
+### Self-Update
+
+Update Native Launcher from within the launcher itself:
+
+1. **Open launcher** - Press your hotkey (`Super+Space`)
+2. **Type** - `@launcher update` or just `@launcher`
+3. **Select** - "Update native-launcher"
+4. **Press Enter** - Terminal opens with installation script
+5. **Follow prompts** - Interactive update process
+
+**Available Commands:**
+
+| Command               | Action                    |
+| --------------------- | ------------------------- |
+| `@launcher update`    | Update to latest version  |
+| `@launcher restore`   | Restore from backup       |
+| `@launcher uninstall` | Uninstall Native Launcher |
+| `@updater` (alias)    | Same as @launcher         |
+
+**What happens during update:**
+
+- ✅ Current installation is backed up
+- ✅ Latest version downloaded
+- ✅ Binary updated in `~/.local/bin/`
+- ✅ Config preserved (not overwritten)
+- ✅ Themes preserved
+- ✅ Cache rebuilt if needed
+
+**Manual update:**
+
+If you prefer manual updates, you can also run:
+
+```bash
+cd /path/to/native-launcher
+git pull
+./install.sh --upgrade
+```
+
+### Backup & Restore
+
+Native Launcher automatically creates backups before updates.
+
+**Restore from backup:**
+
+```bash
+@launcher restore → Enter → Select backup → Restore
+```
+
+**Manual restore:**
+
+```bash
+./restore.sh
+```
+
+Backups are stored in: `~/.local/share/native-launcher/backups/`
+
+Each backup includes:
+
+- Binary
+- Configuration files
+- Custom themes
+- Plugin data
+- Cache
+
 ## Tips & Tricks
 
 ### Speed Tips

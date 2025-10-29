@@ -232,7 +232,8 @@ fn parse_desktop_file(path: &Path) -> DesktopEntry {
 
 ```rust
 // ✅ Good: Use Rc<RefCell<T>> for shared mutable state
-let search_engine = Rc::new(RefCell::new(SearchEngine::new(entries)));
+let usage_enabled = true; // usually derived from config
+let search_engine = Rc::new(RefCell::new(SearchEngine::new(entries, usage_enabled)));
 let search_engine_clone = search_engine.clone();
 
 entry.connect_changed(move |entry| {

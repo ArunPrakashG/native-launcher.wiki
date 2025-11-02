@@ -154,19 +154,29 @@ where
 
 **Future**: When plugin async support lands, file search will be fully non-blocking.
 
-### 5. Icon Cache Preloading
+### 5. Lazy Icon Loading (Optimized)
 
-Desktop file icons resolved once at startup:
+**Previous**: Icons preloaded at startup in background thread.
+
+**Problem**: Wasted 10-20ms startup time and 5-10MB memory loading unused icons.
+
+**Current**: Icons loaded on-demand with LRU cache:
 
 ```rust
-// At startup
-for entry in desktop_entries {
-    let icon_path = resolve_icon(&entry.icon);
-    icon_cache.insert(entry.id, icon_path);
+// Icons resolve only when results are displayed
+fn create_result_row(&self, result: &PluginResult) -> gtk4::Widget {
+    let icon = resolve_icon_lazy(&result.icon);  // <1ms cached lookup
+    // ...
 }
 ```
 
-**Impact**: <1ms icon lookup during search (vs 5-10ms on-demand).
+**Impact**:
+
+- **10-20ms** startup time reduction
+- **5-10MB** memory savings
+- <1ms icon lookup with cache (vs 5-10ms cold load)
+
+**See**: `docs/OPTIMIZATIONS_IMPLEMENTED.md` for full details.
 
 ### 6. Desktop Entry Caching
 
@@ -176,7 +186,56 @@ Parsed .desktop files cached to disk:
 - **Invalidation**: File mtime comparison
 - **Impact**: 80-120ms saved on startup
 
-### 7. Lazy Widget Creation
+### 7. Hash-Based UI Change Detection
+
+**Problem**: GTK rebuilt entire results list on every keystroke, even when results were identical.
+
+**Solution**: Hash comparison before expensive UI operations:
+
+```rust
+// src/ui/results_list.rs
+let results_hash = calculate_hash(&results);
+
+if self.results_hash == Some(results_hash) {
+    return; // Skip rebuild, results unchanged
+}
+
+self.results_hash = Some(results_hash);
+// ... proceed with UI update
+```
+
+**Impact**:
+
+- **50-80%** reduction in UI rebuilds during fast typing
+- Eliminates flickering when results stabilize
+- Lower CPU usage during search sessions
+
+**See**: `docs/OPTIMIZATIONS_IMPLEMENTED.md` for implementation details.
+
+### 8. Browser Query Optimization
+
+**Problem**: Browser global search triggered on every keystroke, causing lag.
+
+**Solution**: Minimum query length and result limits:
+
+```rust
+// Only trigger global browser search at 4+ characters
+let min_length = 4;
+if query.len() < min_length { return vec![]; }
+
+// Limit to 2 results in global mode (5 with @tabs/@history)
+let limit = if explicit_command { 5 } else { 2 };
+```
+
+**Impact**:
+
+- **75%** reduction in unnecessary browser queries
+- Eliminated keystroke lag during browser history search
+- Sub-5ms query time with persistent SQLite index
+
+**See**: `docs/BROWSER_PERFORMANCE_FIX.md` for analysis.
+
+### 9. Lazy Widget Creation
 
 UI widgets created on-demand:
 
@@ -189,7 +248,41 @@ listbox.bind_model(Some(&model), |item| {
 
 **Impact**: Faster initial render, lower memory for large result sets.
 
-## 📊 Profiling Tools
+## � Recent Optimizations (2024)
+
+A comprehensive performance audit identified 15 optimization opportunities across startup, search, UI, and memory. **Three quick-win optimizations** were implemented with significant impact:
+
+### 1. Icon Preloading Removal ✅
+
+**Before**: Background thread preloaded 500+ icons at startup  
+**After**: Lazy on-demand loading with LRU cache  
+**Gain**: 10-20ms startup, 5-10MB memory saved
+
+### 2. Hash-Based Result Comparison ✅
+
+**Before**: GTK rebuilt entire results list on every keystroke  
+**After**: O(1) hash comparison before UI updates  
+**Gain**: 50-80% reduction in unnecessary UI rebuilds
+
+### 3. Browser Query Optimization ✅
+
+**Before**: Browser search triggered on every character  
+**After**: 4-character minimum, 2-result limit for global search  
+**Gain**: 75% query reduction, eliminated keystroke lag
+
+### Additional Opportunities
+
+See `docs/COMPREHENSIVE_OPTIMIZATIONS.md` for 12 remaining optimization opportunities including:
+
+- Virtual scrolling (10-20ms for 100+ results)
+- Trigram indexing (<2ms searches, sub-50ms startup)
+- Icon sprite packing (1-2MB memory savings)
+- Thread pool for plugins (50%+ speedup on multi-plugin queries)
+- Query result caching (near-instant repeated queries)
+
+**Performance tracking**: `TODO.md` includes performance gates for all new features.
+
+## �📊 Profiling Tools
 
 ### Startup Time
 

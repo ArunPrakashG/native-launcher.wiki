@@ -26,12 +26,14 @@ These are configured in your Wayland compositor, not in Native Launcher itself.
 
 Keyboard shortcuts while Native Launcher is open:
 
-| Shortcut     | Action                             |
-| ------------ | ---------------------------------- |
-| `↑` / `↓`    | Navigate through results           |
-| `Enter`      | Launch selected application/action |
-| `Escape`     | Close launcher                     |
-| `Ctrl+Enter` | Search the web with current query  |
+| Shortcut     | Action                                      |
+| ------------ | ------------------------------------------- |
+| `↑` / `↓`    | Navigate through results                    |
+| `Enter`      | Launch selected application/action          |
+| `Ctrl+1`     | Execute first result (no navigation needed) |
+| `Escape`     | Close launcher                              |
+| `Ctrl+Enter` | Search the web with current query           |
+| `Ctrl+P`     | Pin/Unpin selected application              |
 
 ## Search & Launch
 
@@ -45,10 +47,12 @@ Keyboard shortcuts while Native Launcher is open:
 
 ### Launch Modes
 
-| Shortcut     | Action                                    |
-| ------------ | ----------------------------------------- |
-| `Enter`      | Launch selected item                      |
-| `Ctrl+Enter` | **Web search** - Opens browser with query |
+| Shortcut     | Action                                                               |
+| ------------ | -------------------------------------------------------------------- |
+| `Enter`      | Launch selected item                                                 |
+| `Ctrl+1`     | **Execute first result** - Fast workflow without needing to navigate |
+| `Ctrl+Enter` | **Web search** - Opens browser with query                            |
+| `Ctrl+P`     | **Pin/Unpin** - Toggle favorite for app                              |
 
 Example workflow:
 
@@ -69,11 +73,14 @@ Use `@` commands to search specific plugins directly:
 | Prefix                      | Plugin             | Description                         | Example                    |
 | --------------------------- | ------------------ | ----------------------------------- | -------------------------- |
 | `@app <query>`              | Applications       | Search applications only            | `@app firefox`             |
+| `@tabs`, `@history`         | Browser History    | Search browser history & bookmarks  | `@tabs github`             |
 | `@cal <expression>`         | Calculator (Basic) | Calculate mathematical expressions  | `@cal 2+2*5`               |
 | `@convert <query>`          | Calculator (Adv)   | Unit conversions                    | `@convert 5 km to miles`   |
 | `@time <query>`             | Calculator (Adv)   | Time calculations                   | `@time 1 hour ago`         |
 | `@currency <query>`         | Calculator (Adv)   | Currency conversions                | `@currency 100 USD to EUR` |
+| `@clip [query]`             | Clipboard History  | Access clipboard history            | `@clip password`           |
 | `@code`, `@zed`, `@editor`  | Editors            | Search editor workspaces            | `@code my-project`         |
+| `@emoji <keyword>`          | Emoji Picker       | Search and copy emojis              | `@emoji smile`             |
 | `@files`                    | Files              | Search recent files and directories | `@files document`          |
 | `@launcher`, `@updater`     | Launcher           | Self-update and maintenance         | `@launcher update`         |
 | `@shell <cmd>` or `$ <cmd>` | Shell              | Execute shell commands              | `@shell ls -la` or `$ pwd` |
@@ -241,6 +248,13 @@ The Launcher Plugin provides self-management commands for updating and maintaini
 | No prefix      | Search all (default) | `firefox`      |
 
 **Note**: Applications plugin participates in all searches by default with highest priority.
+
+### Pins/Favorites
+
+- Toggle pin with `Ctrl+P` on any application result.
+- Pinned apps show a coral star overlay on their icon.
+- On empty query, pinned apps are shown first, followed by most-used apps.
+- Pins are persisted to `~/.local/share/native-launcher/pins.json`.
 
 ## Custom Shortcuts
 

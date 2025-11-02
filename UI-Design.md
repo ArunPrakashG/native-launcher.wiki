@@ -364,6 +364,25 @@ listbox row:selected .app-icon {
 - Hover/select: Scale + slight rotation
 - Smooth transition
 
+#### Pinned Overlay
+
+Pinned apps display a coral star overlay on the top-right of their icon:
+
+```css
+.pinned-star {
+  color: var(--nl-primary);
+  font-size: 14px;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+}
+
+listbox row:selected .pinned-star {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 99, 99, 0.35);
+}
+```
+
+The overlay is implemented with `GtkOverlay` so the star stacks over the icon without shifting text.
+
 ### Scrollbar
 
 ```css

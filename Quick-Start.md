@@ -200,6 +200,58 @@ config           → If no strong app match, searches system files
 
 **Triggers**: `@files `
 
+#### Browser History Plugin
+
+**Search across 6 browsers** (Chrome, Brave, Firefox, Edge, Vivaldi, Opera):
+
+```
+github           → Finds "GitHub" pages from your history (4+ chars)
+@tabs react      → Search browser tabs/history explicitly
+@history docs    → Search full history with bookmarks
+```
+
+**Features**:
+
+- Persistent SQLite index (<5ms queries)
+- Favicons displayed in results
+- Bookmarks included in search
+- Hourly background refresh (daemon mode)
+
+**Triggers**: Type 4+ characters (global), `@tabs `, `@history `
+
+#### Clipboard History Plugin
+
+**Requires**: `cliphist` and `wl-copy` installed
+
+```
+@clip            → List recent clipboard items
+@clip password   → Search clipboard for "password"
+```
+
+Press `Enter` to copy item back to clipboard.
+
+**Setup**:
+
+```bash
+# Install dependencies
+sudo pacman -S cliphist wl-clipboard  # Arch
+sudo apt install cliphist wl-clipboard  # Ubuntu
+```
+
+**Triggers**: `@clip `
+
+#### Emoji Picker Plugin
+
+```
+@emoji smile     → 😀 😊 😁
+@emoji heart     → ❤️ 💙 💚
+@emoji fire      → 🔥
+```
+
+Press `Enter` to copy emoji to clipboard!
+
+**Triggers**: `@emoji `
+
 #### Web Search Plugin
 
 ```
@@ -254,6 +306,7 @@ $ ls -la         → Execute shell command
 | ------------ | ------------------------------------ |
 | `Enter`      | Launch selected app / Execute action |
 | `Ctrl+Enter` | Web search for current query         |
+| `Ctrl+P`     | Pin/Unpin selected app               |
 | `Esc`        | Close launcher                       |
 | `Ctrl+C`     | Close launcher                       |
 
@@ -266,6 +319,13 @@ $ ls -la         → Execute shell command
 | `Backspace` | Delete character / Clear on empty |
 
 **Full reference**: [Keyboard Shortcuts](Keyboard-Shortcuts)
+
+### Pins/Favorites
+
+- Press `Ctrl+P` on an application to toggle a pin.
+- Pinned apps are surfaced first when the query is empty (default view).
+- Pinned apps display a coral star overlay on their icon.
+- Pins are saved to `~/.local/share/native-launcher/pins.json`.
 
 ## Configuration
 

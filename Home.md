@@ -53,14 +53,39 @@ Welcome to the Native Launcher documentation! This wiki provides comprehensive g
 
 Native Launcher is a modern, fast, and beautifully designed application launcher for Linux, written in Rust. Built natively for Wayland with GTK4, it features:
 
-- ⚡ **Lightning Fast**: Sub-100ms startup, <10ms search latency with smart debouncing
-- 🎨 **Modern Design**: Fully rounded UI with smooth list animations and coral accents
-- 💾 **System-Wide File Search**: Integrated file indexing using native Linux tools
-- 🧮 **Advanced Calculator**: Time calculations, unit/currency conversions with clipboard copy
-- 🔌 **Plugin System**: Extensible with keyboard event handling + dynamic plugin loading
-- 📜 **Script Plugins**: Create plugins in any language (Bash, Python, etc.) without compiling Rust
-- � **Smooth Animations**: List entry/exit animations with staggered timing
-- �🌊 **Wayland Native**: Built on gtk4-layer-shell
+- ⚡ **Lightning Fast**: <35ms startup, <10ms search latency with smart debouncing
+- 🎨 **Modern Design**: Rounded UI with smooth animations, 7 accent colors, density modes
+- 🪟 **Session Management**: Switch windows and workspaces (`@switch`, `@wm`)
+- 🔧 **Git Projects**: Find and open repositories (`@git`)
+- 💾 **File Search**: System-wide indexing with recent documents (`@files`, `@recent`)
+- 🧮 **Advanced Calculator**: Time, units, currency conversions (`@cal`)
+- 🔌 **Plugin System**: Extensible with 15+ built-in plugins + dynamic loading
+- 📜 **Script Plugins**: Create plugins in any language without compiling Rust
+- 🎯 **Smart Icons**: Category-based fallback for 150+ app types
+- 🏷️ **Icon Badges**: Visual indicators (terminal, web, file, folder)
+- ⌨️ **Quick Actions**: Alt+Enter (open folder), Ctrl+Enter (copy path)
+- 📸 **Screenshots**: Capture and annotate with Swappy integration
+- 🎬 **Smooth Animations**: 60fps+ with cubic-bezier easing
+- 🌊 **Wayland Native**: Built on gtk4-layer-shell
+
+## 📖 Documentation Status
+
+This wiki is actively maintained and updated. Last major update: November 2025
+
+**Version 0.2.0 Updates**:
+
+- **Session Switcher**: Window and VS Code workspace management
+- **Window Management**: Move, center, fullscreen, float, pin operations
+- **Git Projects Plugin**: Repository search with branch detection
+- **Usage Learning v2**: Hour-of-day boost and time-decay ranking
+- **Icon Badges**: Visual result type indicators
+- **Category Icons**: Intelligent fallback for apps without icons
+- **Inline Actions**: Alt+Enter folder, Ctrl+Enter copy path
+- **UI Customization**: Density modes and 7 accent colors
+- **Screenshot Annotation**: Swappy integration for editing
+- **Recent Documents**: Access recently opened files
+- **Enhanced Search**: Acronym matching and word boundaries
+- **150 Tests**: Comprehensive test coverage
 
 ## 📖 Documentation Status
 
@@ -72,5 +97,6 @@ This wiki is actively maintained and updated. Last major update: October 2025
 - Enhanced performance with smart debouncing and two-pass search
 - New modern UI with rounded design and smooth animations
 - Comprehensive E2E testing framework
+- Pins/Favorites: Ctrl+P to pin apps, star overlay on icons, pinned-first default view
 
 **Missing a topic?** Open an issue or start a discussion!

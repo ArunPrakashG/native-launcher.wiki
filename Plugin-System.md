@@ -25,6 +25,7 @@ The plugin system is designed around these principles:
 - Usage tracking for frecency-based scoring
 - Icon support with caching
 - Desktop actions support (inline)
+- Pins/Favorites support (Ctrl+P) to surface pinned apps first on empty query and slightly boost during typed searches
 
 **Example:**
 
@@ -167,6 +168,100 @@ $ pwd                → Show current directory
 @ssh user@host       → SSH with specific user
 ```
 
+### Browser History Plugin
+
+**Priority:** 900  
+**Commands:** `@tabs`, `@history`, or just type (global search)  
+**Description:** Search across browser history and bookmarks from 6 browsers.
+
+**Supported Browsers:**
+
+- Chrome / Chromium
+- Brave
+- Firefox
+- Microsoft Edge
+- Vivaldi
+- Opera
+
+**Features:**
+
+- **Global search**: Type any query to search browser history (4+ characters)
+- **Persistent index**: SQLite database for <5ms queries (~/.cache/native-launcher/browser_index.db)
+- **Hourly refresh**: Background daemon updates index automatically
+- **Favicons**: Browser-specific favicons displayed in results
+- **Bookmarks**: Search saved bookmarks alongside history
+- **Performance**: Limited to 2 results in global mode, full results with `@tabs` / `@history`
+
+**Examples:**
+
+```
+rust documentation   → Finds "The Rust Book" from history (if you visited it)
+@tabs github         → Search open/recent tabs explicitly
+@history tutorial    → Search full browser history
+```
+
+**Performance Note:** Global search activates at 4+ characters to prevent keystroke lag.
+
+### Clipboard History Plugin
+
+**Priority:** 300  
+**Command:** `@clip`  
+**Description:** Access clipboard history via cliphist integration.
+
+**Requirements:**
+
+- **cliphist** installed (Wayland clipboard manager)
+- One of: **wl-copy** (Wayland) / **xclip** / **xsel** (X11)
+
+**Features:**
+
+- Browse clipboard history items
+- Copy items back to clipboard
+- MIME type display (text, image, etc.)
+- Graceful degradation with installation instructions if missing
+
+**Examples:**
+
+```
+@clip                → List recent clipboard items
+@clip password       → Search for "password" in clipboard history
+```
+
+**Installation:**
+
+```bash
+# Arch Linux
+sudo pacman -S cliphist wl-clipboard
+
+# Ubuntu/Debian
+sudo apt install cliphist wl-clipboard
+```
+
+**Setup:** Configure cliphist to store clipboard history in your compositor startup.
+
+### Emoji Picker Plugin
+
+**Priority:** 300  
+**Command:** `@emoji`  
+**Description:** Search and copy emojis to clipboard.
+
+**Features:**
+
+- Keyword-based search (e.g., "smile", "heart", "fire")
+- Clipboard integration (auto-copy on selection)
+- Visual emoji display in results
+- Embedded dataset (10 common emojis, expandable)
+
+**Examples:**
+
+```
+@emoji smile         → 😀 😊 😁
+@emoji heart         → ❤️ 💙 💚
+@emoji fire          → 🔥
+```
+
+**Keyboard Shortcut:** Press Enter to copy emoji and close launcher.
+
 ### Web Search Plugin
 
 **Priority:** 600  
@@ -175,7 +270,7 @@ $ pwd                → Show current directory
 
 **Features:**
 
-- Multiple search engines (Google, DuckDuckGo, Bing, Wikipedia)
+- Multiple search engines (Google, DuckDuckGo, Bing, Wikipedia, Brave Search)
 - Configurable default engine
 - Browser selection
 - Fallback to Google for unknown queries
@@ -193,15 +288,17 @@ firefox → Ctrl+Enter → Search "firefox" on web
 
 Plugins are sorted by priority to determine result ordering:
 
-| Priority | Plugin          | Purpose                         |
-| -------- | --------------- | ------------------------------- |
-| 1000     | Applications    | Exact app matches appear first  |
-| 850      | Advanced Calc   | Time/unit results rank high     |
-| 800      | Shell           | Commands appear before files    |
-| 700      | SSH             | SSH hosts before web results    |
-| 650      | Editors/Files   | Recent files and workspaces     |
-| 600      | Web Search      | Web results appear last         |
-| 500      | Dynamic Plugins | External plugins (configurable) |
+| Priority | Plugin          | Purpose                            |
+| -------- | --------------- | ---------------------------------- |
+| 1000     | Applications    | Exact app matches appear first     |
+| 900      | Browser History | Recent browser activity ranks high |
+| 850      | Advanced Calc   | Time/unit results rank high        |
+| 800      | Shell           | Commands appear before files       |
+| 700      | SSH             | SSH hosts before web results       |
+| 650      | Editors/Files   | Recent files and workspaces        |
+| 600      | Web Search      | Web results appear last            |
+| 500      | Dynamic Plugins | External plugins (configurable)    |
+| 300      | Emoji/Clipboard | Utility plugins (low priority)     |
 
 **Note:** Lower priority numbers in code translate to higher display priority.
 
@@ -354,6 +451,7 @@ Plugins return results with:
 - **Command**: Shell command to execute
 - **Icon**: Icon name or path
 - **Score**: Relevance score (0-10000)
+- **Desktop path**: Optional desktop file path when the result corresponds to an application (enables pin overlay and persistence)
 
 ### Keyboard Event Handling
 
